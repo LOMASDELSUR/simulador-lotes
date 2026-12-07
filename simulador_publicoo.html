@@ -187,10 +187,10 @@ async function cargarBlue(){
 }
 cargarBlue();
 const LOTES=[
-  {id:'10500',label:'USD 10.500',sup:'450m²',precio:10500,ubic:'Aldea Brasilera · Mz.22 L.10 · Mz.9 L.3 · Mz.43 L.13'},
-  {id:'11000',label:'USD 11.000 · Lote en esquina',sup:'450m²',precio:11000,ubic:'Aldea Brasilera · Esquina · Mz.12 L.3'},
-  {id:'11500',label:'USD 11.500',sup:'510m²',precio:11500,ubic:'Lomas del Sur (Colonia Ensayo) · Mz.19 L.2 y L.11'},
-  {id:'12500',label:'USD 12.500',sup:'450m²',precio:12500,ubic:'Sobre Ruta'},
+  {id:'10500',label:'USD 10.500',sup:'450m²',precio:10500,loteo:'Loma Hermosa (Aldea Brasilera)',ubic:'Aldea Brasilera · Mz.22 L.10 · Mz.9 L.3 · Mz.43 L.13'},
+  {id:'11000',label:'USD 11.000 · Lote en esquina',sup:'450m²',precio:11000,loteo:'Loma Hermosa (Aldea Brasilera)',ubic:'Aldea Brasilera · Esquina · Mz.12 L.3'},
+  {id:'11500',label:'USD 11.500',sup:'510m²',precio:11500,loteo:'Lomas del Sur (Colonia Ensayo)',ubic:'Lomas del Sur (Colonia Ensayo) · Mz.19 L.2 y L.11'},
+  {id:'12500',label:'USD 12.500',sup:'450m²',precio:12500,loteo:'Sobre Ruta',ubic:'Sobre Ruta'},
 ];
 const ENTREGAS=[
   {id:'sin',label:'Sin entrega',pct:0},
@@ -281,7 +281,7 @@ function consultarWA(){
   let et='sin entrega inicial';
   if(sE.pct>0){const m=sL.precio*sE.pct;et='con entrega del '+Math.round(sE.pct*100)+'% ('+fU(m)+' · '+fP(m*BLUE)+')';}
   else if(sE.pct===null&&montoUSD>0){et='con entrega de '+fU(montoUSD)+' ('+fP(montoUSD*BLUE)+')';}
-  const msg=`Hola! Simulé el financiamiento en *Lomas del Sur Desarrollos Inmobiliarios* para un lote *${sL.label}* (${sL.sup}), ${et}, en *${sC} cuotas* de *${fU(c)}* (${fP(c*BLUE)}/mes). ¡Me gustaría recibir más información!`;
+  const msg=`Hola! Simulé el financiamiento en *Lomas del Sur Desarrollos Inmobiliarios* en el loteo *${sL.loteo}*, lote *${sL.label}* (${sL.sup} · ${sL.ubic}), ${et}, en *${sC} cuotas* de *${fU(c)}* (${fP(c*BLUE)}/mes). ¡Me gustaría recibir más información!`;
   window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`,'_blank');
 }
 
