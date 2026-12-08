@@ -1,0 +1,338 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Simulador Condominio Darwin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600&display=swap">
+<style>
+/* Layout: una columna móvil; panel de elección arriba, resultado como "boleto" debajo; dos columnas en escritorio */
+:root{
+  --bg:#eef1ef; --surface:#ffffff; --ink:#1d2a27; --muted:#5d6b67; --line:#d5ddda;
+  --accent:#1f6b5c; --accent-ink:#ffffff; --accent-soft:#dcebe6; --stone:#3a4744;
+  --f-display:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;
+  --f-body:"Figtree",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#111816; --surface:#1a2320; --ink:#e7eeeb; --muted:#9aa9a4; --line:#2c3a36;
+  --accent:#5fc0a8; --accent-ink:#0d1a16; --accent-soft:#1f3631; --stone:#c9d6d2; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#111816; --surface:#1a2320; --ink:#e7eeeb; --muted:#9aa9a4; --line:#2c3a36;
+  --accent:#5fc0a8; --accent-ink:#0d1a16; --accent-soft:#1f3631; --stone:#c9d6d2; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5}
+.wrap{max-width:1040px;margin:0 auto;padding:28px 16px 48px}
+header{display:flex;flex-direction:column;gap:6px;margin-bottom:24px}
+.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:600}
+h1{font-family:var(--f-display);font-weight:700;font-size:clamp(28px,6vw,42px);line-height:1.05;margin:0;text-wrap:balance}
+.sub{color:var(--muted);margin:0;max-width:60ch}
+.grid{display:grid;gap:20px}
+@media(min-width:860px){.grid{grid-template-columns:1fr 1fr;align-items:start}}
+section{min-width:0}
+.panel{display:flex;flex-direction:column;gap:22px}
+.label{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:8px;display:block}
+.lots{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.lot,.chip{appearance:none;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;cursor:pointer;font:inherit;text-align:left}
+.lot{padding:12px 10px;display:flex;flex-direction:column;gap:2px}
+.lot b{font-family:var(--f-display);font-size:22px;line-height:1}
+.lot small{color:var(--muted);font-size:12px}
+.lot .p{font-variant-numeric:tabular-nums;font-weight:600;font-size:13px;margin-top:4px}
+.lot .pa{font-variant-numeric:tabular-nums;font-size:12px;color:var(--muted)}
+.lot[aria-pressed="true"],.chip[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:8px 14px;font-weight:600;font-variant-numeric:tabular-nums}
+#plazoChips{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+#plazoChips .chip{padding:10px 12px}
+.chip .cq{display:block;font-size:13px;font-weight:600;color:var(--accent);margin-top:2px}
+.chip .cq2{display:block;font-size:12px;font-weight:500;color:var(--muted)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{border:0;background:var(--surface);color:var(--ink);font:inherit;font-weight:600;padding:8px 18px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.range-row{display:flex;align-items:center;gap:12px}
+input[type=range]{flex:1;accent-color:var(--accent);min-width:0}
+.rv{font-family:var(--f-display);font-size:22px;font-weight:700;min-width:4.5ch;text-align:right;font-variant-numeric:tabular-nums}
+.tc{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tc input{width:140px;padding:9px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-variant-numeric:tabular-nums}
+.note{font-size:13px;color:var(--muted);margin:6px 0 0}
+.ticket{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.ticket-top{background:var(--stone);color:var(--bg);padding:20px 20px 22px}
+.ticket-top .k{font-size:12px;letter-spacing:.1em;text-transform:uppercase;opacity:.75}
+.big{font-family:var(--f-display);font-weight:700;font-size:clamp(34px,9vw,48px);line-height:1.05;font-variant-numeric:tabular-nums;margin-top:4px}
+.big small{font-size:16px;font-weight:500;opacity:.8}
+.ticket-top .alt{margin-top:6px;font-size:14px;opacity:.85;font-variant-numeric:tabular-nums}
+.rows{padding:6px 20px 14px}
+.row{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line);font-variant-numeric:tabular-nums;align-items:baseline}
+.row:last-child{border-bottom:0}
+.row span{min-width:0;text-align:right;font-weight:600}
+.row span:first-child{color:var(--muted);text-align:left;font-weight:400}
+.row .span2{grid-column:2 / 4}
+.row.head span{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.ticket-top .pesos{font-family:var(--f-display);font-weight:700;font-size:clamp(22px,6vw,28px);margin-top:2px;font-variant-numeric:tabular-nums}
+@media(max-width:420px){.rows{font-size:14px}}
+details{border-top:1px solid var(--line)}
+summary{cursor:pointer;padding:14px 20px;font-weight:600;color:var(--accent)}
+.tbl{overflow-x:auto;max-height:340px;overflow-y:auto;padding:0 20px 16px}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+th,td{padding:6px 8px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th{position:sticky;top:0;background:var(--surface);color:var(--muted);font-weight:600}
+th:first-child,td:first-child{text-align:left}
+.foot{margin-top:28px;display:grid;gap:16px}
+@media(min-width:700px){.foot{grid-template-columns:1.3fr 1fr 1fr}}
+.ubic{display:flex;flex-direction:column;gap:8px}
+.addr{margin:0;font-weight:600;line-height:1.35}.addr span{font-weight:400;color:var(--muted);font-size:14px}
+.mapbtn{display:inline-flex;justify-content:center;padding:11px 16px;border-radius:10px;border:1.5px solid var(--accent);color:var(--accent);text-decoration:none;font-weight:600}
+.svc{display:flex;flex-wrap:wrap;gap:6px}
+.svc span{font-size:13px;padding:5px 10px;border-radius:999px;background:var(--accent-soft);color:var(--ink)}
+.contact{display:flex;flex-direction:column;gap:8px}
+.wa{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--accent);color:var(--accent-ink);text-decoration:none;font-weight:600;padding:12px 16px;border-radius:10px}
+.money{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);overflow:hidden}
+.money .cur{padding:0 4px 0 12px;color:var(--muted);font-weight:600}
+.money input{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);font:inherit;font-size:17px;padding:11px 12px 11px 4px;font-variant-numeric:tabular-nums}
+.money:focus-within{border-color:var(--accent)}
+.money input:focus-visible{outline:none}
+.msg{margin:0;padding:10px 12px;border-radius:10px;background:var(--accent-soft);font-size:14px}
+input[type=range]:disabled{opacity:.5}
+.plano{margin-top:28px;display:flex;flex-direction:column;gap:10px}
+.plano-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px}
+.plano-head .label{margin:0}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:14px;height:14px;border-radius:3px;display:inline-block;border:1.5px solid var(--accent)}
+.sw.av{background:rgba(31,107,92,.25)}.sw.sel{background:var(--accent)}.sw.sold{background:#fff;border-color:#b9c3bf}
+.plano-scroll{overflow-x:auto;border-radius:14px;border:1px solid var(--line)}
+.paper{background:#ffffff;min-width:640px;padding:8px}
+.paper svg{display:block;width:100%;height:auto}
+.lp{fill:rgba(31,107,92,.28);stroke:#1f6b5c;stroke-width:3;cursor:pointer;transition:fill .15s}
+.lp:hover{fill:rgba(31,107,92,.45)}
+.lp.on{fill:rgba(31,107,92,.85)}
+.lp:focus-visible{outline:none;stroke-width:6}
+.lt{font:700 22px var(--f-body);fill:#ffffff;pointer-events:none;display:none}
+.lt.on{display:inline}
+.lt.on{fill:#ffffff}
+.fine{font-size:12px;color:var(--muted);margin-top:22px;max-width:75ch}
+</style>
+
+<div class="wrap">
+  <header>
+    <span class="eyebrow">Condominio · Darwin 1467 y Gob. Maya, Paraná</span>
+    <h1>Condominio Darwin</h1>
+    <p class="sub">Elegí tu lote, la moneda, la entrega y el plazo, y mirá cuánto queda la cuota.</p>
+  </header>
+
+  <div class="grid">
+    <section class="panel" aria-label="Opciones">
+      <div>
+        <span class="label">Lotes disponibles</span>
+        <div class="lots" id="lots"></div>
+      </div>
+      <div>
+        <span class="label">Financiar en</span>
+        <div class="seg" id="mon">
+          <button type="button" data-m="ARS" aria-pressed="true">Pesos</button>
+          <button type="button" data-m="USD" aria-pressed="false">Dólares</button>
+        </div>
+        <p class="note" id="monNote"></p>
+      </div>
+      <div>
+        <label class="label" for="tc">Dólar del día</label>
+        <div class="tc" id="tcBox">
+          <div class="money" style="max-width:220px"><span class="cur">USD 1 = $</span><input id="tc" type="number" inputmode="decimal" min="1" step="1" value="1510"></div>
+          <button type="button" class="chip" id="tcReset" hidden>Volver a $ 1.510</button>
+        </div>
+        <p class="note"><span id="tcSrc">Dólar blue del día (venta).</span> Podés cambiarlo por la cotización que uses y todos los montos en pesos se recalculan.</p>
+      </div>
+      <div>
+        <span class="label">¿Cómo querés simular?</span>
+        <div class="seg" id="modo">
+          <button type="button" data-m="pct" aria-pressed="true">Elegir entrega</button>
+          <button type="button" data-m="monto" aria-pressed="false">Según lo que tengo</button>
+        </div>
+      </div>
+      <div id="bPct">
+        <span class="label">Entrega</span>
+        <div class="chips" id="entregas"></div>
+      </div>
+      <div id="bMonto" hidden class="panel" style="gap:14px">
+        <div>
+          <span class="label">Mis montos están en</span>
+          <div class="seg" id="monIn">
+            <button type="button" data-m="ARS" aria-pressed="true">Pesos</button>
+            <button type="button" data-m="USD" aria-pressed="false">Dólares</button>
+          </div>
+        </div>
+        <div class="field">
+          <label class="label" for="entIn">Cuánto tengo para la entrega</label>
+          <div class="money"><span class="cur" data-cur>$</span><input id="entIn" type="number" inputmode="decimal" min="0" step="any" placeholder="0"></div>
+        </div>
+        <div class="field">
+          <label class="label" for="cuoIn">Cuánto puedo pagar por mes</label>
+          <div class="money"><span class="cur" data-cur>$</span><input id="cuoIn" type="number" inputmode="decimal" min="0" step="any" placeholder="Opcional"></div>
+          <p class="note">Si lo completás, calculamos cuántas cuotas necesitás.</p>
+        </div>
+        <p class="msg" id="msg" hidden></p>
+      </div>
+      <div id="bPlazo">
+        <label class="label" for="plazo">Cantidad de cuotas</label>
+        <div class="range-row">
+          <input id="plazo" type="range" min="1" max="84" step="1" value="36">
+          <span class="rv" id="plazoV">36</span>
+        </div>
+        <div class="chips" id="plazoChips" style="margin-top:10px"></div>
+      </div>
+    </section>
+
+    <section aria-label="Resultado">
+      <div class="ticket">
+        <div class="ticket-top">
+          <div class="k">Cuota mensual</div>
+          <div class="big" id="cuota">—</div>
+          <div class="pesos" id="cuotaArs">—</div>
+          <div class="alt" id="cuotaAlt"></div>
+        </div>
+        <div class="rows">
+          <div class="row head"><span></span><span>Dólares</span><span>Pesos</span></div>
+          <div class="row"><span>Lote</span><span id="rLote" class="span2"></span></div>
+          <div class="row"><span>Precio de contado</span><span id="rPrecio"></span><span id="rPrecioA"></span></div>
+          <div class="row"><span>Entrega</span><span id="rEntrega"></span><span id="rEntregaA"></span></div>
+          <div class="row"><span>Saldo a financiar</span><span id="rSaldo"></span><span id="rSaldoA"></span></div>
+          <div class="row"><span>Cuota mensual</span><span id="rCuota"></span><span id="rCuotaA"></span></div>
+          <div class="row"><span>Plazo</span><span id="rPlazo" class="span2"></span></div>
+          <div class="row"><span>Modalidad</span><span id="rTasa" class="span2"></span></div>
+        </div>
+        <details>
+          <summary>Ver plan de cuotas</summary>
+          <div class="tbl"><table>
+            <thead><tr><th>N°</th><th>Cuota USD</th><th>Cuota $</th></tr></thead>
+            <tbody id="tbody"></tbody>
+          </table></div>
+        </details>
+      </div>
+    </section>
+  </div>
+
+  <div class="foot">
+    <div>
+      <span class="label">El condominio</span>
+      <div class="svc">
+        <span>Luz</span><span>Agua potable</span><span>Calles de piedra mora</span><span>Consorcio con expensas</span>
+      </div>
+    </div>
+    <div class="ubic">
+      <span class="label">Ubicación</span>
+      <p class="addr">Darwin 1467 y Gob. Maya<br><span>Paraná, Entre Ríos</span></p>
+      <a class="mapbtn" href="https://maps.app.goo.gl/qR1f5PdFX6vh6o819" target="_blank" rel="noopener">Ver en Google Maps</a>
+    </div>
+    <div class="contact">
+      <span class="label">Consultas</span>
+      <a class="wa" id="wa" href="https://wa.me/543435033220" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+      <span style="font-size:13px;color:var(--muted);user-select:all">+54 343 503 3220</span>
+    </div>
+  </div>
+
+  <p class="fine">Simulación orientativa. Precio en dólar billete. Hasta 84 cuotas mensuales. Financiación en pesos: el saldo se pasa a pesos al dólar de referencia indicado; las cuotas se actualizan cada 6 meses según el índice que se pacte en el boleto (IPC, CAC o nafta). Financiación en dólares: cuotas fijas en dólares. Las condiciones definitivas son las del boleto de compraventa.</p>
+</div>
+
+<script>
+const LOTES=[
+ {n:2,p:15000,m2:300},
+ {n:8,p:18502,m2:480},
+ {n:11,p:18000,m2:462},
+ {n:16,p:21509,m2:692},
+ {n:19,p:18000,m2:462}];
+const ENTREGAS=[0,10,20,30,40,50];
+const PLAZOS=[12,24,36,48,60,72,84];
+const MAXN=84, MINE=0;
+let TC_DEF=1510;
+const KR={ARS:0.01, USD:Math.pow(1.10,1/12)-1};
+let st={lote:0,ent:20,n:36,modo:"pct",monIn:"ARS",mon:"ARS"};
+
+const fmtU=v=>v.toLocaleString("es-AR",{minimumFractionDigits:2,maximumFractionDigits:2});
+const usd=v=>"USD "+fmtU(v);
+const ars=v=>"$ "+Math.round(v).toLocaleString("es-AR");
+const $=id=>document.getElementById(id);
+const cuotaFr=(P,n,K)=>n<=0||P<=0?0:P*K/(1-Math.pow(1+K,-n));
+const setP=(el,on)=>el.setAttribute("aria-pressed",on);
+
+function chipBtns(el,items,key,fmt){
+  items.forEach(v=>{const b=document.createElement("button");b.type="button";b.className="chip";b.textContent=fmt(v);b.dataset.v=v;
+    b.onclick=()=>{st[key]=v;if(key==="n")$("plazo").value=v;render();};el.appendChild(b);});
+}
+function build(){
+  LOTES.forEach((l,k)=>{const b=document.createElement("button");b.type="button";b.className="lot";
+    b.innerHTML=`<small>${l.m2} m²</small><b>Lote ${l.n}</b><span class="p">USD ${l.p.toLocaleString("es-AR")}</span><span class="pa"></span>`;
+    b.onclick=()=>{st.lote=k;render();};$("lots").appendChild(b);});
+  chipBtns($("entregas"),ENTREGAS,"ent",v=>v?v+"%":"Sin entrega");
+  chipBtns($("plazoChips"),PLAZOS,"n",v=>v+" cuotas");
+  $("modo").querySelectorAll("button").forEach(b=>b.onclick=()=>{st.modo=b.dataset.m;render();});
+  $("monIn").querySelectorAll("button").forEach(b=>b.onclick=()=>{st.monIn=b.dataset.m;render();});
+  $("mon").querySelectorAll("button").forEach(b=>b.onclick=()=>{st.mon=b.dataset.m;render();});
+  $("plazo").oninput=e=>{st.n=+e.target.value;render();};
+  ["tc","entIn","cuoIn"].forEach(id=>$(id).oninput=render);
+  $("tcReset").onclick=()=>{$("tc").value=TC_DEF;render();};
+}
+function render(){
+  const l=LOTES[st.lote], tc=Math.max(1,+$("tc").value||TC_DEF), pesos=st.mon==="ARS", K=KR[st.mon];
+  $("tcReset").hidden=(+$("tc").value===TC_DEF);
+  const monto=st.modo==="monto";
+  const toU=v=>st.monIn==="ARS"?v/tc:v;
+  const toBase=u=>pesos?u*tc:u;      // USD -> moneda de financiación
+  let ent, n=st.n, msg="", lock=false;
+  if(!monto){ ent=l.p*st.ent/100; }
+  else{
+    const raw=Math.min(Math.max(0,toU(+$("entIn").value||0)),l.p);
+    const min=l.p*MINE;
+    ent=Math.max(raw,min);
+    const P=l.p-ent, bud=toU(+$("cuoIn").value||0);
+    if(P<=0){ msg="Con lo que tenés te alcanza para comprarlo de contado."; n=0; lock=true; }
+    else if(bud>0){
+      const Pb=toBase(P), bb=toBase(bud);
+      const nn=bb>Pb*K?Math.ceil(Math.log(bb/(bb-Pb*K))/Math.log(1+K)):Infinity;
+      if(nn<=MAXN){ n=Math.max(1,nn); lock=true;
+        msg=(msg?msg+" ":"")+`Con esa cuota lo pagás en ${n} ${n===1?"cuota":"cuotas"}.`; }
+      else{ const cmin=cuotaFr(Pb,MAXN,K), cu=pesos?cmin/tc:cmin;
+        msg=(msg?msg+" ":"")+`Con esa cuota no alcanza. Con esta entrega, la cuota mínima (en ${MAXN} cuotas) es ${usd(cu)} / ${ars(cu*tc)}. Probá con más entrega o una cuota mayor.`;
+        n=MAXN; }
+    }
+  }
+  const P=Math.max(0,l.p-ent), cb=cuotaFr(toBase(P),n,K);
+  const cU=pesos?cb/tc:cb, cA=pesos?cb:cb*tc;
+  [...$("lots").children].forEach((b,k)=>{setP(b,k===st.lote);b.querySelector(".pa").textContent=ars(LOTES[k].p*tc);});
+  [...$("entregas").children].forEach(b=>setP(b,+b.dataset.v===st.ent));
+  [...$("plazoChips").children].forEach(b=>{const v=+b.dataset.v, cv0=cuotaFr(toBase(P),v,K), cv=pesos?cv0/tc:cv0;
+    b.innerHTML=P>0?`${v} cuotas<span class="cq">${pesos?ars(cv*tc):usd(cv)}</span><span class="cq2">${pesos?usd(cv):ars(cv*tc)}</span>`:`${v} cuotas`;
+    setP(b,v===n);b.disabled=lock;});
+  $("modo").querySelectorAll("button").forEach(b=>setP(b,b.dataset.m===st.modo));
+  $("monIn").querySelectorAll("button").forEach(b=>setP(b,b.dataset.m===st.monIn));
+  $("mon").querySelectorAll("button").forEach(b=>setP(b,b.dataset.m===st.mon));
+  $("monNote").textContent=pesos?"La cuota se actualiza cada 6 meses según el índice que se pacte en el boleto (IPC, CAC o nafta).":"Cuotas fijas en dólares.";
+  document.querySelectorAll("[data-cur]").forEach(e=>e.textContent=st.monIn==="ARS"?"$":"USD");
+  $("bPct").hidden=monto; $("bMonto").hidden=!monto;
+  $("msg").hidden=!(monto&&msg); $("msg").textContent=msg;
+  $("plazo").disabled=lock; if(n>0)$("plazo").value=n; $("plazoV").textContent=n||"—";
+  const pct=Math.round(ent/l.p*1000)/10;
+  if(P<=0){ $("cuota").innerHTML="Contado"; $("cuotaArs").textContent=usd(l.p); $("cuotaAlt").textContent=`${ars(l.p*tc)} al dólar de $ ${tc.toLocaleString("es-AR")}`; }
+  else if(pesos){ $("cuota").innerHTML=ars(cA); $("cuotaArs").textContent=usd(cU);
+    $("cuotaAlt").textContent=`Primeras 6 cuotas · al dólar de $ ${tc.toLocaleString("es-AR")}`; }
+  else{ $("cuota").innerHTML=`<small>USD</small> ${fmtU(cU)}`; $("cuotaArs").textContent=ars(cA);
+    $("cuotaAlt").textContent=`Cuota fija · en pesos, al dólar de $ ${tc.toLocaleString("es-AR")}`; }
+  $("rLote").textContent=`Lote ${l.n} · ${l.m2} m²`;
+  $("rPrecio").textContent=usd(l.p); $("rPrecioA").textContent=ars(l.p*tc);
+  $("rEntrega").textContent=ent>0?`${usd(ent)} (${pct.toLocaleString("es-AR")}%)`:"Sin entrega";
+  $("rEntregaA").textContent=ent>0?ars(ent*tc):"—";
+  $("rSaldo").textContent=usd(P); $("rSaldoA").textContent=ars(P*tc);
+  $("rCuota").textContent=P>0?usd(cU):"—"; $("rCuotaA").textContent=P>0?ars(cA):"—";
+  $("rPlazo").textContent=P>0?`${n} cuotas mensuales`:"Contado";
+  $("rTasa").textContent=pesos?"En pesos · ajuste cada 6 meses (IPC, CAC o nafta)":"En dólares · cuota fija";
+  let h="";for(let k=1;k<=n&&P>0;k++)h+=`<tr><td>${k}</td><td>${usd(cU)}</td><td>${ars(cA)}${pesos&&k>6?" *":""}</td></tr>`;
+  if(pesos&&n>6&&P>0)h+=`<tr><td colspan="3" style="text-align:left;white-space:normal;color:var(--muted)">* Desde la cuota 7, el monto en pesos se actualiza cada 6 meses según el índice pactado (IPC, CAC o nafta).</td></tr>`;
+  $("tbody").innerHTML=h;
+  const wa=`Hola! Me interesa el Lote ${l.n} del Condominio Darwin: ${ent>0?"entrega de "+usd(ent):"sin entrega"}${P>0?" y "+n+" cuotas de "+(pesos?ars(cA)+" (en pesos)":usd(cU)+" (en dólares)"):", de contado"}.`;
+  $("wa").href="https://wa.me/543435033220?text="+encodeURIComponent(wa);
+}
+build();render();
+fetch("https://dolarapi.com/v1/dolares/blue").then(r=>r.json()).then(d=>{const v=Math.round(+d.venta);if(!(v>100))return;
+  const manual=+$("tc").value!==TC_DEF;TC_DEF=v;if(!manual)$("tc").value=v;
+  $("tcReset").textContent="Volver a $ "+v.toLocaleString("es-AR");
+  const f=d.fechaActualizacion?new Date(d.fechaActualizacion).toLocaleDateString("es-AR"):"";
+  $("tcSrc").textContent="Dólar blue del día (venta)"+(f?", actualizado el "+f:"")+".";render();}).catch(()=>{$("tcSrc").textContent="No se pudo cargar el dólar del día; se usa $ 1.510 de referencia.";});
+</script>
+
+</body></html>
