@@ -73,7 +73,7 @@ footer strong{color:var(--text-mid)}
     <h1>Simulador de financiamiento de lotes</h1>
     <div class="header-ubicaciones">
       <span class="header-ub">Lomas del Sur · Colonia Ensayo · Ruta 11 Km 16</span>
-      <span class="header-ub">Loma Hermosa · Aldea Brasilera · Ruta 11 Km 23</span>
+      <span class="header-ub">Loma Hermosa · Ruta 11 Km 23 · Frente al ingreso a Aldea Salto</span>
     </div>
     <div class="header-features">
       <span class="feature-badge">⚡ Luz</span>
@@ -98,7 +98,7 @@ footer strong{color:var(--text-mid)}
           🗺️ Plano<br>Loma Hermosa
         </a>
         <a href="https://maps.app.goo.gl/nRx1n48D9okjcP4j7?g_st=ic" target="_blank" style="display:flex;align-items:center;justify-content:center;gap:6px;padding:11px 8px;background:white;border:1.5px solid var(--border);border-radius:12px;color:var(--text-mid);font-size:12px;font-weight:500;text-decoration:none;text-align:center;">
-          📍 Ubicación<br>Loma Hermosa · Aldea Brasilera
+          📍 Ubicación<br>Loma Hermosa · Frente a Aldea Salto
         </a>
         <a href="https://www.datumapp.net/p/HC5yEceH" target="_blank" style="display:flex;align-items:center;justify-content:center;gap:6px;padding:11px 8px;background:white;border:1.5px solid var(--border);border-radius:12px;color:var(--green);font-size:12px;font-weight:500;text-decoration:none;text-align:center;">
           🗺️ Plano<br>Lomas del Sur
@@ -154,7 +154,7 @@ footer strong{color:var(--text-mid)}
 
     <footer>
       <strong>Lomas del Sur Desarrollos Inmobiliarios</strong><br>
-      📍 Lomas del Sur (Colonia Ensayo) · Aldea Brasilera · Entre Ríos<br>
+      📍 Lomas del Sur (Colonia Ensayo) · Loma Hermosa (frente a Aldea Salto) · Entre Ríos<br>
       Financiación 100% en pesos<br>
       📋 Cuotas actualizables cada 12 meses según índice a convenir<br>
       (CAC · IPC · Nafta u otro)
@@ -187,13 +187,13 @@ async function cargarBlue(){
 }
 cargarBlue();
 const LOTES=[
-  {id:'lh35-1',label:'Mz.35 · Lote 1',sup:'660m²',precio:13000,loteo:'Loma Hermosa',ubic:'Loma Hermosa · Ruta 11 Km 23'},
-  {id:'lh36-7',label:'Mz.36 · Lote 7',sup:'540m²',precio:13500,loteo:'Loma Hermosa',ubic:'Loma Hermosa · Ruta 11 Km 23'},
-  {id:'lh15-3',label:'Mz.15 · Lote 3',sup:'500m²',precio:9000,loteo:'Loma Hermosa',ubic:'Loma Hermosa · Ruta 11 Km 23'},
-  {id:'lh9-3',label:'Mz.9 · Lote 3',sup:'450m²',precio:10500,loteo:'Loma Hermosa',ubic:'Loma Hermosa · Ruta 11 Km 23'},
-  {id:'lh24a-15',label:'Mz.24a · Lote 15',sup:'450m²',precio:12000,loteo:'Loma Hermosa',ubic:'Loma Hermosa · Ruta 11 Km 23'},
-  {id:'lh46-1',label:'Mz.46 · Lote 1 · Esquina',sup:'450m²',precio:10000,loteo:'Loma Hermosa',ubic:'Loma Hermosa · Ruta 11 Km 23'},
-  {id:'lh43-13',label:'Mz.43 · Lote 13',sup:'450m²',precio:9500,loteo:'Loma Hermosa',ubic:'Loma Hermosa · Ruta 11 Km 23'},
+  {id:'lh35-1',label:'Mz.35 · Lote 1',sup:'660m²',precio:13000,loteo:'Loma Hermosa',ubic:'Loma Hermosa · Sobre Ruta 11 Km 23, frente al ingreso a Aldea Salto'},
+  {id:'lh36-7',label:'Mz.36 · Lote 7',sup:'540m²',precio:13500,loteo:'Loma Hermosa',ubic:'Loma Hermosa · Sobre Ruta 11 Km 23, frente al ingreso a Aldea Salto'},
+  {id:'lh15-3',label:'Mz.15 · Lote 3',sup:'500m²',precio:9000,loteo:'Loma Hermosa',ubic:'Loma Hermosa · Sobre Ruta 11 Km 23, frente al ingreso a Aldea Salto'},
+  {id:'lh9-3',label:'Mz.9 · Lote 3',sup:'450m²',precio:10500,loteo:'Loma Hermosa',ubic:'Loma Hermosa · Sobre Ruta 11 Km 23, frente al ingreso a Aldea Salto'},
+  {id:'lh24a-15',label:'Mz.24a · Lote 15',sup:'450m²',precio:12000,loteo:'Loma Hermosa',ubic:'Loma Hermosa · Sobre Ruta 11 Km 23, frente al ingreso a Aldea Salto'},
+  {id:'lh46-1',label:'Mz.46 · Lote 1 · Esquina',sup:'450m²',precio:10000,loteo:'Loma Hermosa',ubic:'Loma Hermosa · Sobre Ruta 11 Km 23, frente al ingreso a Aldea Salto'},
+  {id:'lh43-13',label:'Mz.43 · Lote 13',sup:'450m²',precio:9500,loteo:'Loma Hermosa',ubic:'Loma Hermosa · Sobre Ruta 11 Km 23, frente al ingreso a Aldea Salto'},
   {id:'ls19-4',label:'Mz.19 · Lote 4',sup:'510m²',precio:11500,loteo:'Lomas del Sur',ubic:'Lomas del Sur · Colonia Ensayo'},
   {id:'ls14-15',label:'Mz.14 · Lote 15',sup:'510m²',precio:12500,loteo:'Lomas del Sur',ubic:'Lomas del Sur · Colonia Ensayo'},
 ];
@@ -286,7 +286,7 @@ function consultarWA(){
   let et='sin entrega inicial';
   if(sE.pct>0){const m=sL.precio*sE.pct;et='con entrega del '+Math.round(sE.pct*100)+'% ('+fU(m)+' · '+fP(m*BLUE)+')';}
   else if(sE.pct===null&&montoUSD>0){et='con entrega de '+fU(montoUSD)+' ('+fP(montoUSD*BLUE)+')';}
-  const msg=`Hola! Simulé el financiamiento en *Lomas del Sur Desarrollos Inmobiliarios* en el loteo *${sL.loteo}*, lote *${sL.label}* (${sL.sup} · USD ${sL.precio.toLocaleString('es-AR')}), ${et}, en *${sC} cuotas* de *${fU(c)}* (${fP(c*BLUE)}/mes). ¡Me gustaría recibir más información!`;
+  const msg=`Hola! Simulé el financiamiento en *Lomas del Sur Desarrollos Inmobiliarios* en el loteo *${sL.loteo}*, lote *${sL.label}* (${sL.sup} · USD ${sL.precio.toLocaleString('es-AR')} · ${sL.ubic}), ${et}, en *${sC} cuotas* de *${fU(c)}* (${fP(c*BLUE)}/mes). ¡Me gustaría recibir más información!`;
   window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`,'_blank');
 }
 
