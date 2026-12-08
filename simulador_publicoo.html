@@ -187,10 +187,15 @@ async function cargarBlue(){
 }
 cargarBlue();
 const LOTES=[
-  {id:'10500',label:'USD 10.500',sup:'450m²',precio:10500,loteo:'Loma Hermosa (Aldea Brasilera)',ubic:'Aldea Brasilera · Mz.22 L.10 · Mz.9 L.3 · Mz.43 L.13'},
-  {id:'11000',label:'USD 11.000 · Lote en esquina',sup:'450m²',precio:11000,loteo:'Loma Hermosa (Aldea Brasilera)',ubic:'Aldea Brasilera · Esquina · Mz.12 L.3'},
-  {id:'11500',label:'USD 11.500',sup:'510m²',precio:11500,loteo:'Lomas del Sur (Colonia Ensayo)',ubic:'Lomas del Sur (Colonia Ensayo) · Mz.19 L.2 y L.11'},
-  {id:'12500',label:'USD 12.500',sup:'450m²',precio:12500,loteo:'Loma Hermosa (Aldea Brasilera)',ubic:'Sobre Ruta'},
+  {id:'lh35-1',label:'Mz.35 · Lote 1',sup:'660m²',precio:13000,loteo:'Loma Hermosa',ubic:'Loma Hermosa · Ruta 11 Km 23'},
+  {id:'lh36-7',label:'Mz.36 · Lote 7',sup:'540m²',precio:13500,loteo:'Loma Hermosa',ubic:'Loma Hermosa · Ruta 11 Km 23'},
+  {id:'lh15-3',label:'Mz.15 · Lote 3',sup:'500m²',precio:9000,loteo:'Loma Hermosa',ubic:'Loma Hermosa · Ruta 11 Km 23'},
+  {id:'lh9-3',label:'Mz.9 · Lote 3',sup:'450m²',precio:10500,loteo:'Loma Hermosa',ubic:'Loma Hermosa · Ruta 11 Km 23'},
+  {id:'lh24a-15',label:'Mz.24a · Lote 15',sup:'450m²',precio:12000,loteo:'Loma Hermosa',ubic:'Loma Hermosa · Ruta 11 Km 23'},
+  {id:'lh46-1',label:'Mz.46 · Lote 1 · Esquina',sup:'450m²',precio:10000,loteo:'Loma Hermosa',ubic:'Loma Hermosa · Ruta 11 Km 23'},
+  {id:'lh43-13',label:'Mz.43 · Lote 13',sup:'450m²',precio:9500,loteo:'Loma Hermosa',ubic:'Loma Hermosa · Ruta 11 Km 23'},
+  {id:'ls19-4',label:'Mz.19 · Lote 4',sup:'510m²',precio:11500,loteo:'Lomas del Sur',ubic:'Lomas del Sur · Colonia Ensayo'},
+  {id:'ls14-15',label:'Mz.14 · Lote 15',sup:'510m²',precio:12500,loteo:'Lomas del Sur',ubic:'Lomas del Sur · Colonia Ensayo'},
 ];
 const ENTREGAS=[
   {id:'sin',label:'Sin entrega',pct:0},
@@ -216,7 +221,7 @@ function rLotes(){
   const g=document.getElementById('lote-grid');g.innerHTML='';
   LOTES.forEach(l=>{
     g.appendChild(mk('btn-card'+(sL&&sL.id===l.id?' active':''),
-      `<div class="name">${l.label}</div><div class="price">${fP(l.precio*BLUE)}</div><div class="sub">${l.sup} · ${l.ubic}</div>`,
+      `<div class="sub">${l.loteo}</div><div class="name">${l.label}</div><div class="price">USD ${l.precio.toLocaleString('es-AR')}<br>${fP(l.precio*BLUE)}</div><div class="sub">${l.sup}</div>`,
       ()=>{sL=l;sE=null;montoUSD=0;sC=null;render();}
     ));
   });
@@ -281,7 +286,7 @@ function consultarWA(){
   let et='sin entrega inicial';
   if(sE.pct>0){const m=sL.precio*sE.pct;et='con entrega del '+Math.round(sE.pct*100)+'% ('+fU(m)+' · '+fP(m*BLUE)+')';}
   else if(sE.pct===null&&montoUSD>0){et='con entrega de '+fU(montoUSD)+' ('+fP(montoUSD*BLUE)+')';}
-  const msg=`Hola! Simulé el financiamiento en *Lomas del Sur Desarrollos Inmobiliarios* en el loteo *${sL.loteo}*, lote *${sL.label}* (${sL.sup} · ${sL.ubic}), ${et}, en *${sC} cuotas* de *${fU(c)}* (${fP(c*BLUE)}/mes). ¡Me gustaría recibir más información!`;
+  const msg=`Hola! Simulé el financiamiento en *Lomas del Sur Desarrollos Inmobiliarios* en el loteo *${sL.loteo}*, lote *${sL.label}* (${sL.sup} · USD ${sL.precio.toLocaleString('es-AR')}), ${et}, en *${sC} cuotas* de *${fU(c)}* (${fP(c*BLUE)}/mes). ¡Me gustaría recibir más información!`;
   window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`,'_blank');
 }
 
